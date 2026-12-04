@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toolbox · 10 private tools</title>
+<meta name="description" content="Scanner, PDF, image, QR and voice tools that run on your device. Nothing is uploaded.">
+<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var t=localStorage.getItem('tb.theme');if(t&&t!=='"system"')document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+</head>
+<body>
+<main id="home" class="view">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div><h1>Toolbox</h1><p>10 tools · private · works offline</p></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-recent" aria-label="Recent files" title="Recent files"></button>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings and Pro" title="Settings"></button>
+    </div>
+  </header>
+  <label class="search">
+    <span class="search-ic" aria-hidden="true"></span>
+    <input id="q" type="search" placeholder="Search tools — pdf, blur, scan, qr…" autocomplete="off" enterkeyhint="search">
+    <button class="icon-btn sm" id="q-clear" aria-label="Clear search" hidden></button>
+  </label>
+  <section id="quick-wrap" hidden>
+    <h2 class="sec-title">Quick access</h2>
+    <div id="quick" class="quick"></div>
+  </section>
+  <div id="sections"></div>
+  <p class="foot">Files never leave your device.</p>
+</main>
+
+<section id="tool" class="view tool-view" hidden>
+  <header class="appbar">
+    <button class="icon-btn" id="tool-back" aria-label="Back"></button>
+    <span class="appbar-ic" id="tool-ic" aria-hidden="true"></span>
+    <h1 id="tool-title"></h1>
+    <button class="icon-btn" id="tool-pin" aria-label="Pin to quick access" aria-pressed="false"></button>
+  </header>
+  <div id="tool-body" class="tool-body"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
